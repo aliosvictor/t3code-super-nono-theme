@@ -8,13 +8,13 @@ Also includes **`liquid-glass-perf`**, a zero-blur performance edition of T3 Cod
 
 ## Preview
 
-### Dark Mode
-
-![Super NoNo Dark Mode Preview](./assets/preview-dark.gif)
-
 ### Light Mode
 
 ![Super NoNo Light Mode Preview](./assets/preview-light.gif)
+
+### Dark Mode
+
+![Super NoNo Dark Mode Preview](./assets/preview-dark.gif)
 
 ---
 
