@@ -394,9 +394,9 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     -webkit-backdrop-filter:none!important;
   }
 
-  /* User message bubbles: pearl white + crisp 1.5px comic border + adaptive C2 shadow */
+  /* User message bubbles: Light keeps ice-blue pearl (#ddf2ff), Dark uses D4 calm slate (#283244) */
   [data-user-message-bubble]{
-    --contrast-message-foreground:#0a1424;
+    --contrast-message-foreground:#081628;
     border:0!important;
     border-radius:23px 8px 23px 23px;
     box-shadow:inset 0 0 0 1.5px var(--nono-ink),0 2px var(--nono-sh);
@@ -404,32 +404,56 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
   }
-  [data-user-message-bubble][class~="bg-message"]{
+  .dark [data-user-message-bubble]{
+    --contrast-message-foreground:#edf4ff;
+    box-shadow:inset 0 0 0 1px #4c5f80,0 0 0 1.5px var(--nono-ink),0 2px var(--nono-sh);
+  }
+  :root:not(.dark) [data-user-message-bubble][class~="bg-message"]{
     --contrast-foreground:#080b12;
     --contrast-muted-foreground:#354b69;
     --contrast-secondary-label:#354b69;
     --contrast-icon-muted:#354b69;
+  }
+  .dark [data-user-message-bubble][class~="bg-message"]{
+    --contrast-foreground:#edf4ff;
+    --contrast-muted-foreground:#b7c9e3;
+    --contrast-secondary-label:#b7c9e3;
+    --contrast-icon-muted:#b7c9e3;
   }
   [data-user-message-bubble]:not([class~="bg-message"],[class~="bg-guest-surface"]){
     background:none!important;
     border:0!important;
     box-shadow:none!important;
   }
-  [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"]{
+  :root:not(.dark) [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"]{
     background-color:rgba(10,60,107,.11)!important;
     color:#354b69!important;
     box-shadow:inset 3px 0 0 #0088cc,inset 0 0 0 1px rgba(10,60,107,.22);
   }
-  [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"]:hover{
+  :root:not(.dark) [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"]:hover{
     background-color:rgba(10,60,107,.16)!important;
   }
-  [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"] mark{
+  :root:not(.dark) [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"] mark{
     background-color:#ffe599!important;
     color:#080b12!important;
     border-radius:4px;
     padding:0 3px;
   }
-  [data-user-message-bubble] :not(pre)>code{
+  .dark [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"]{
+    background-color:rgba(255,255,255,.07)!important;
+    color:#c8d8ee!important;
+    box-shadow:inset 3px 0 0 #7ecbf0,inset 0 0 0 1px rgba(126,203,240,.2);
+  }
+  .dark [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"]:hover{
+    background-color:rgba(255,255,255,.11)!important;
+  }
+  .dark [data-user-message-bubble][class~="bg-message"] [data-markdown-copy][data-thread-find-ignore="true"] mark{
+    background-color:rgba(255,188,50,.28)!important;
+    color:#ffe7a8!important;
+    border-radius:4px;
+    padding:0 3px;
+  }
+  :root:not(.dark) [data-user-message-bubble] :not(pre)>code{
     color:#003d66!important;
     background:#def0fb!important;
     border:1px solid rgba(0,61,102,.16);
@@ -437,8 +461,21 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     padding:.08rem .35rem;
     font-weight:550;
   }
-  [data-user-message-bubble] a[href]{
+  .dark [data-user-message-bubble] :not(pre)>code{
+    color:#9cdcf7!important;
+    background:#1a2230!important;
+    border:1px solid rgba(126,203,240,.22);
+    border-radius:5px;
+    padding:.08rem .35rem;
+    font-weight:550;
+  }
+  :root:not(.dark) [data-user-message-bubble] a[href]{
     color:#00669d!important;
+    text-decoration:underline;
+    text-underline-offset:.16em;
+  }
+  .dark [data-user-message-bubble] a[href]{
+    color:#7ecbf0!important;
     text-decoration:underline;
     text-underline-offset:.16em;
   }
@@ -708,8 +745,8 @@ const darkColors = {
   updateSurface: '#133245',
   accentSurface: '#123647',
   accentSurfaceForeground: '#9cdcf7',
-  messageSurface: '#edf6ff',
-  messageForeground: '#0a1424',
+  messageSurface: '#283244',
+  messageForeground: '#edf4ff',
   messageAction: '#7ecbf0',
   messageActionForeground: '#080b12',
   messageActionHover: '#9edcf7',
