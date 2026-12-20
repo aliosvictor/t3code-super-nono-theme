@@ -162,46 +162,19 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
   [data-thread-item] [aria-current]:not([aria-current="false"]) .tabular-nums.text-secondary-label{
     font-weight:600;
   }
-  [data-thread-item] [aria-current]:not([aria-current="false"]) .text-info-foreground{
+  [data-thread-item] [aria-current]:not([aria-current="false"]) :is(.text-info-foreground,.text-success-foreground,[class*="text-emerald-"],.text-warning-foreground,[class*="text-indigo-"],.text-error,.text-error-foreground,[class*="text-red-"],.text-guest-foreground){
     background:var(--nono-ink);
-    color:#ffcf56!important;
     padding:1px 6px;
     border-radius:999px;
     font-weight:700;
     line-height:1.25;
   }
-  [data-thread-item] [aria-current]:not([aria-current="false"]) .text-warning-foreground{
-    background:#7c2d12;
-    color:#ffedd5!important;
-    padding:1px 6px;
-    border-radius:999px;
-    font-weight:700;
-    line-height:1.25;
-  }
-  [data-thread-item] [aria-current]:not([aria-current="false"]) :is([class*="text-indigo-"]){
-    background:#1e1b4b;
-    color:#e0e7ff!important;
-    padding:1px 6px;
-    border-radius:999px;
-    font-weight:700;
-    line-height:1.25;
-  }
-  [data-thread-item] [aria-current]:not([aria-current="false"]) :is(.text-error,.text-error-foreground,[class*="text-red-"]){
-    background:#7f1d1d;
-    color:#ffe4e6!important;
-    padding:1px 6px;
-    border-radius:999px;
-    font-weight:700;
-    line-height:1.25;
-  }
-  [data-thread-item] [aria-current]:not([aria-current="false"]) :is([class*="text-emerald-"]){
-    background:#064e3b;
-    color:#d1fae5!important;
-    padding:1px 6px;
-    border-radius:999px;
-    font-weight:700;
-    line-height:1.25;
-  }
+  [data-thread-item] [aria-current]:not([aria-current="false"]) .text-info-foreground{color:#ffcf56!important}
+  [data-thread-item] [aria-current]:not([aria-current="false"]) :is(.text-success-foreground,[class*="text-emerald-"]){color:#4ade80!important}
+  [data-thread-item] [aria-current]:not([aria-current="false"]) .text-warning-foreground{color:#ff9f5a!important}
+  [data-thread-item] [aria-current]:not([aria-current="false"]) [class*="text-indigo-"]{color:#a5b4fc!important}
+  [data-thread-item] [aria-current]:not([aria-current="false"]) :is(.text-error,.text-error-foreground,[class*="text-red-"]){color:#ff7b8a!important}
+  [data-thread-item] [aria-current]:not([aria-current="false"]) .text-guest-foreground{color:#d8b4fe!important}
   [data-thread-item] [aria-current="page"] span[dir]{
     color:var(--nono-ink);
     font-weight:850;
