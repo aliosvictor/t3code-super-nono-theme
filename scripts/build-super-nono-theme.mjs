@@ -7,6 +7,8 @@ const themesDir = path.resolve(__dirname, '../themes');
 
 const pinSvgUri = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/%3E%3C/svg%3E")`;
 
+const winkNonoSvgUri = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 230'%3E%3Cg opacity='.42' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M135 76C128 52 124 26 128 8C142 22 154 46 161 73' stroke-width='5.5'/%3E%3Cpath d='M74 75C50 56 30 34 18 16C44 26 78 44 108 66' stroke-width='5.5'/%3E%3Cpath d='M73 74C69 89 84 102 103 102C117 101 124 89 120 75C115 65 104 61 95 64' stroke-width='5.5'/%3E%3Cpath d='M90 100C78 122 80 156 98 179C120 207 162 213 191 192C217 172 222 132 204 102C188 76 154 67 124 75' stroke-width='6'/%3E%3Cpath d='M89 148L108 138L104 126L122 118' stroke-width='4.2'/%3E%3Cellipse cx='169' cy='128' rx='44' ry='43' transform='rotate(-12 169 128)' stroke-width='5.8'/%3E%3Crect x='150' y='111' width='17' height='31' rx='7' transform='rotate(-10 158 126)' fill='%23fff' stroke='none'/%3E%3Cpath d='M198 115L186 125L199 131' stroke-width='6.8'/%3E%3Cpath d='M108 197C102 208 98 216 105 220C112 222 120 214 124 203' stroke-width='4.8'/%3E%3Cpath d='M167 204C169 213 172 219 177 219C181 218 183 211 182 201' stroke-width='4.8'/%3E%3C/g%3E%3C/svg%3E")`;
+
 const css = `/* Super NoNo Theme for T3 Code — Comic-Tech Core + Liquid Glass Polish (Zero Blur, 165Hz Safe) */
 :root{
   --nono-ink:#080b12;
@@ -22,6 +24,7 @@ const css = `/* Super NoNo Theme for T3 Code — Comic-Tech Core + Liquid Glass 
   --nono-hdr-pill-ring:#9eb4d1;
   --nono-hdr-border:inset 0 -1px #c3d4ea;
   --nono-hdr-rail:linear-gradient(90deg,#e08200 0%,#ffad24 24%,#d6eefb 36%,#3aa2d8 48%,rgba(58,162,216,.2) 78%,transparent 100%);
+  --nono-h-line:linear-gradient(90deg,#e08200 0 24px,#3aa2d8 36px 76px,transparent 100%);
   --nono-pips:radial-gradient(circle at 4px 3.5px,#e08200 0 3px,transparent 3.4px),radial-gradient(circle at 16px 3.5px,#3aa2d8 0 3px,transparent 3.4px),radial-gradient(circle at 28px 3.5px,rgba(58,162,216,.55) 0 3px,transparent 3.4px);
   --nono-hi:rgba(255,255,255,.92);
   --nono-sh:#9ec2e6;
@@ -53,6 +56,7 @@ const css = `/* Super NoNo Theme for T3 Code — Comic-Tech Core + Liquid Glass 
   --nono-hdr-pill-ring:#3b4b68;
   --nono-hdr-border:none;
   --nono-hdr-rail:linear-gradient(90deg,#ffbc32 0%,#ffd56b 24%,#eef9ff 34%,#7ecbf0 46%,rgba(126,203,240,.22) 78%,transparent 100%);
+  --nono-h-line:linear-gradient(90deg,#ffbc32 0 24px,#7ecbf0 36px 76px,transparent 100%);
   --nono-pips:radial-gradient(circle at 4px 3.5px,#ffbc32 0 3px,transparent 3.4px),radial-gradient(circle at 16px 3.5px,#7ecbf0 0 3px,transparent 3.4px),radial-gradient(circle at 28px 3.5px,rgba(126,203,240,.55) 0 3px,transparent 3.4px);
   --nono-hi:rgba(255,255,255,.16);
   --nono-sh:#070a10;
@@ -156,7 +160,7 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     --contrast-muted-foreground:#0b2d40;
     --sidebar-row-active:var(--nono-cyan);
     color:var(--nono-ink);
-    background:linear-gradient(120deg,transparent 62%,#ffffff75 62% 66%,transparent 66% 70%,#ffffff42 70% 78%,transparent 78%),linear-gradient(110deg,#9edcf7,#6abde6);
+    background:${winkNonoSvgUri} right 6px bottom -10px / 68px 68px no-repeat,linear-gradient(115deg,#a2dff8 0%,#6ec0e8 100%);
     box-shadow:inset 0 0 0 1.5px var(--nono-cyan),inset 0 0 0 3px var(--nono-ink);
   }
   [data-thread-item] [aria-current]:not([aria-current="false"]) .tabular-nums.text-secondary-label{
@@ -380,11 +384,12 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
   /* Thread details card: comic card + 1px top highlight + T4 minimal NoNo status pips, 0 blur */
   [data-thread-details-card]{
     border-radius:20px;
+    background-color:var(--app-theme-surface-overlay)!important;
+    background-image:var(--nono-pips)!important;
+    background-position:right 16px top 6px!important;
+    background-size:34px 7px!important;
+    background-repeat:no-repeat!important;
     box-shadow:inset 0 1px 0 var(--nono-hi),var(--nono-edge);
-    background-image:var(--nono-pips);
-    background-position:right 16px top 5px;
-    background-size:34px 7px;
-    background-repeat:no-repeat;
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
   }
@@ -446,20 +451,12 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
   .chat-markdown{line-height:1.6}
   :root:not(.dark) [data-message-role="assistant"] .chat-markdown{color:var(--app-theme-text)!important}
   [data-message-role="assistant"] .chat-markdown :is(h1,h2,h3){
-    font-weight:880;
-    font-style:italic;
-    letter-spacing:-.02em;
+    font-weight:820;
+    font-style:normal;
+    letter-spacing:-.015em;
     color:var(--app-theme-text);
-  }
-  [data-message-role="assistant"] .chat-markdown :is(h1,h2,h3)::before{
-    content:"";
-    display:inline-block;
-    width:.8em;
-    height:.84em;
-    margin-inline:.15em .48em;
-    transform:skewX(-18deg);
-    background:linear-gradient(90deg,var(--nono-gold) 0 30%,transparent 30% 43%,var(--nono-cyan) 43%);
-    vertical-align:-.02em;
+    padding-bottom:4px;
+    background:var(--nono-h-line) left bottom / 120px 2.5px no-repeat;
   }
   [data-message-role="assistant"] .chat-markdown :is(strong,b){
     color:var(--nono-strong);
@@ -604,7 +601,6 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
 
   /* Overlays: 100% opaque comic surfaces (zero transparency bleed, 0 blur), cyan highlighted items */
   :is([data-slot="menu-popup"],[data-slot="select-popup"],[data-slot="popover-popup"],[data-slot="dialog-popup"],[data-slot="alert-dialog-popup"],[data-slot="command-dialog-popup"],[data-slot="tooltip-popup"],[data-slot="combobox-popup"],.dropdown-glass,.alert-glass){
-    background:var(--app-theme-surface-overlay)!important;
     background-color:var(--app-theme-surface-overlay)!important;
     border-radius:16px;
     box-shadow:inset 0 1px 0 var(--nono-hi),var(--nono-edge);
