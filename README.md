@@ -6,6 +6,18 @@ Also includes **`liquid-glass-perf`**, a zero-blur performance edition of T3 Cod
 
 ---
 
+## Preview
+
+### Dark Mode
+
+![Super NoNo Dark Mode Preview](./assets/preview-dark.gif)
+
+### Light Mode
+
+![Super NoNo Light Mode Preview](./assets/preview-light.gif)
+
+---
+
 ## Included Themes
 
 | Theme | Files | Highlights |
@@ -55,6 +67,9 @@ t3code-super-nono-theme/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── assets/
+│   ├── preview-dark.gif         # Dark mode animated preview
+│   └── preview-light.gif        # Light mode animated preview
 ├── themes/
 │   ├── super-nono.json          # Super NoNo theme, Dark & Light
 │   ├── super-nono.webp          # CodeNoNo 8x9 animated spritesheet
