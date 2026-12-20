@@ -160,7 +160,7 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     --contrast-muted-foreground:#0b2d40;
     --sidebar-row-active:var(--nono-cyan);
     color:var(--nono-ink);
-    background:${winkNonoSvgUri} right 6px bottom -10px / 68px 68px no-repeat,linear-gradient(115deg,#a2dff8 0%,#6ec0e8 100%);
+    background:${winkNonoSvgUri} right 34px bottom -9px / 64px 64px no-repeat,linear-gradient(115deg,#a2dff8 0%,#6ec0e8 100%);
     box-shadow:inset 0 0 0 1.5px var(--nono-cyan),inset 0 0 0 3px var(--nono-ink);
   }
   [data-thread-item] [aria-current]:not([aria-current="false"]) .tabular-nums.text-secondary-label{
