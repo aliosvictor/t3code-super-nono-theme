@@ -24,7 +24,7 @@ const css = `/* Super NoNo Theme for T3 Code — Comic-Tech Core + Liquid Glass 
   --nono-hdr-pill-ring:#9eb4d1;
   --nono-hdr-border:inset 0 -1px #c3d4ea;
   --nono-hdr-rail:linear-gradient(90deg,#e08200 0%,#ffad24 24%,#d6eefb 36%,#3aa2d8 48%,rgba(58,162,216,.2) 78%,transparent 100%);
-  --nono-h-line:linear-gradient(90deg,#e08200 0 24px,#3aa2d8 36px 76px,transparent 100%);
+  --nono-h-line:linear-gradient(90deg,#e08200 0%,#ffad24 26%,#3aa2d8 48%,rgba(58,162,216,.28) 84%,transparent 100%);
   --nono-pips:radial-gradient(circle at 4px 3.5px,#e08200 0 3px,transparent 3.4px),radial-gradient(circle at 16px 3.5px,#3aa2d8 0 3px,transparent 3.4px),radial-gradient(circle at 28px 3.5px,rgba(58,162,216,.55) 0 3px,transparent 3.4px);
   --nono-hi:rgba(255,255,255,.92);
   --nono-sh:#9ec2e6;
@@ -56,7 +56,7 @@ const css = `/* Super NoNo Theme for T3 Code — Comic-Tech Core + Liquid Glass 
   --nono-hdr-pill-ring:#3b4b68;
   --nono-hdr-border:none;
   --nono-hdr-rail:linear-gradient(90deg,#ffbc32 0%,#ffd56b 24%,#eef9ff 34%,#7ecbf0 46%,rgba(126,203,240,.22) 78%,transparent 100%);
-  --nono-h-line:linear-gradient(90deg,#ffbc32 0 24px,#7ecbf0 36px 76px,transparent 100%);
+  --nono-h-line:linear-gradient(90deg,#ffbc32 0%,#ffd56b 26%,#7ecbf0 48%,rgba(126,203,240,.32) 84%,transparent 100%);
   --nono-pips:radial-gradient(circle at 4px 3.5px,#ffbc32 0 3px,transparent 3.4px),radial-gradient(circle at 16px 3.5px,#7ecbf0 0 3px,transparent 3.4px),radial-gradient(circle at 28px 3.5px,rgba(126,203,240,.55) 0 3px,transparent 3.4px);
   --nono-hi:rgba(255,255,255,.16);
   --nono-sh:#070a10;
@@ -451,12 +451,14 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
   .chat-markdown{line-height:1.6}
   :root:not(.dark) [data-message-role="assistant"] .chat-markdown{color:var(--app-theme-text)!important}
   [data-message-role="assistant"] .chat-markdown :is(h1,h2,h3){
+    width:fit-content;
+    max-width:100%;
     font-weight:820;
     font-style:normal;
     letter-spacing:-.015em;
     color:var(--app-theme-text);
     padding-bottom:4px;
-    background:var(--nono-h-line) left bottom / 120px 2.5px no-repeat;
+    background:var(--nono-h-line) left bottom / 100% 2.5px no-repeat;
   }
   [data-message-role="assistant"] .chat-markdown :is(strong,b){
     color:var(--nono-strong);
