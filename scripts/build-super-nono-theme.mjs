@@ -9,13 +9,15 @@ const pinSvgUri = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
 const winkNonoSvgUri = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 230'%3E%3Cg opacity='.42' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M135 76C128 52 124 26 128 8C142 22 154 46 161 73' stroke-width='5.5'/%3E%3Cpath d='M74 75C50 56 30 34 18 16C44 26 78 44 108 66' stroke-width='5.5'/%3E%3Cpath d='M73 74C69 89 84 102 103 102C117 101 124 89 120 75C115 65 104 61 95 64' stroke-width='5.5'/%3E%3Cpath d='M90 100C78 122 80 156 98 179C120 207 162 213 191 192C217 172 222 132 204 102C188 76 154 67 124 75' stroke-width='6'/%3E%3Cpath d='M89 148L108 138L104 126L122 118' stroke-width='4.2'/%3E%3Cellipse cx='169' cy='128' rx='44' ry='43' transform='rotate(-12 169 128)' stroke-width='5.8'/%3E%3Crect x='150' y='111' width='17' height='31' rx='7' transform='rotate(-10 158 126)' fill='%23fff' stroke='none'/%3E%3Cpath d='M198 115L186 125L199 131' stroke-width='6.8'/%3E%3Cpath d='M108 197C102 208 98 216 105 220C112 222 120 214 124 203' stroke-width='4.8'/%3E%3Cpath d='M167 204C169 213 172 219 177 219C181 218 183 211 182 201' stroke-width='4.8'/%3E%3C/g%3E%3C/svg%3E")`;
 
+const pinHeader = '[data-testid="sidebar-pinned-header"]';
+const pinDivider = '[data-testid="sidebar-pinned-divider"]';
+const pinnedItem = `:is(li[data-thread-item][data-sidebar-section="pinned"],${pinHeader}~li:has(>[data-sidebar-row^="group:pinned:"]):not(${pinDivider}~*))`;
+
 const css = `/* Super NoNo Theme for T3 Code — Comic-Tech Core + Liquid Glass Polish (Zero Blur, 165Hz Safe) */
 :root{
   --nono-ink:#080b12;
   --nono-cyan:#7ecbf0;
   --nono-gold:#ffbc32;
-  --nono-title:#f4f9ff;
-  --nono-panel:#1f2736;
   --nono-hdr-bg:#eaf2fc;
   --nono-hdr-fg:#080b12;
   --nono-hdr-muted:#4a6080;
@@ -190,7 +192,7 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
   }
 
   /* Pinned threads: Comic-tech grouped tray (adapted from Liquid Glass grouping logic) */
-  [data-testid="sidebar-pinned-header"]~:is([data-thread-item],li:has(>[data-sidebar-row^="group:"])):not([data-testid="sidebar-pinned-divider"]~*){
+  ${pinnedItem}{
     padding:var(--pin-pt,2px) 4px var(--pin-pb,2px)!important;
     padding-inline-start:var(--pin-ps,4px)!important;
     border:solid var(--nono-ink)!important;
@@ -200,7 +202,7 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     background-clip:padding-box!important;
     box-shadow:var(--pin-sh1,0 0 #0000),var(--pin-sh2,0 0 #0000)!important;
   }
-  [data-testid="sidebar-pinned-header"]~:is([data-thread-item],li:has(>[data-sidebar-row^="group:"])):not([data-testid="sidebar-pinned-divider"]~*):not(:has(+[data-testid="sidebar-pinned-divider"])){
+  ${pinnedItem}:not(:has(+[data-testid="sidebar-pinned-divider"])){
     --pin-pb:3px;
     margin-bottom:-1px!important;
   }
@@ -220,14 +222,14 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
   [data-testid="sidebar-pinned-header"]~:is([data-thread-item],li:has(>[data-sidebar-row^="group:"])) + :is([data-thread-item],li:has(>[data-sidebar-row^="group:"])):not([data-testid="sidebar-pinned-divider"]~*):is(:hover,:has([aria-current]:not([aria-current="false"])))::before{
     opacity:0;
   }
-  [data-testid="sidebar-pinned-header"]~:is([data-thread-item],li:has(>[data-sidebar-row^="group:"])):not([data-testid="sidebar-pinned-divider"]~*) [data-sidebar-row]{
+  ${pinnedItem} [data-sidebar-row]{
     border-radius:11px!important;
   }
-  [data-testid="sidebar-pinned-header"]~:is([data-thread-item],li:has(>[data-sidebar-row^="group:"])):not([data-testid="sidebar-pinned-divider"]~*) [data-testid="sidebar-row-card"]:not([aria-current]){
+  ${pinnedItem} [data-testid="sidebar-row-card"]:not([aria-current]){
     background:transparent;
     box-shadow:none;
   }
-  [data-testid="sidebar-pinned-header"]~:is([data-thread-item],li:has(>[data-sidebar-row^="group:"])):not([data-testid="sidebar-pinned-divider"]~*) [data-testid="sidebar-row-card"]:not([aria-current]):hover{
+  ${pinnedItem} [data-testid="sidebar-row-card"]:not([aria-current]):hover{
     background:var(--nono-pin-hover)!important;
     box-shadow:inset 0 0 0 1.5px var(--nono-rest-ring),inset 0 1px 0 var(--nono-hi)!important;
   }
@@ -275,7 +277,7 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     letter-spacing:.02em;
     color:var(--nono-pin-label);
   }
-  [data-testid="sidebar-pinned-header"]:has(.sidebar-drag-boundary-label)::before,[data-testid="sidebar-pinned-header"]:has(.sidebar-drag-boundary-label)::after{
+  ${pinHeader}:has(>.sidebar-drag-boundary-label)::before,${pinHeader}:has(>.sidebar-drag-boundary-label)::after{
     display:none;
   }
   :is([data-thread-item],li:has(>[data-sidebar-row^="group:"]))+[data-testid="sidebar-pinned-divider"]{
@@ -312,7 +314,7 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
       animation:nono-idle 5.6s linear infinite;
     }
     /* Thinking / Working -> Row 7 (running: calm blink & loading-ring eye) */
-    :where([data-slot="sidebar-wrapper"]:has([data-chat-composer-form] button[type="button"][class*="bg-destructive"])) [data-app-sidebar] [data-slot="sidebar-footer"]::before,
+    :where([data-slot="sidebar-wrapper"]:has([data-chat-composer-form] button[type="button"].bg-destructive\\/90)) [data-app-sidebar] [data-slot="sidebar-footer"]::before,
     [data-app-sidebar]:where(:has([data-testid="sidebar-working-header"])) [data-slot="sidebar-footer"]::before{
       --nono-row:7;
       animation:nono-f6 2.6s steps(6,end) infinite;
