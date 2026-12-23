@@ -628,6 +628,20 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     -webkit-backdrop-filter:none!important;
   }
 
+  /* Vertical panel & sidebar resize handles: high-contrast Light/Dark hover and drag feedback */
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize:hover>span[aria-hidden="true"],
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize:hover::after,
+  [data-slot="sidebar-rail"]:hover::after{
+    width:2px!important;
+    background-color:var(--app-theme-focus)!important;
+  }
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize:is(:active,:focus-visible)>span[aria-hidden="true"],
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize:is(:active,:focus-visible)::after,
+  [data-slot="sidebar-rail"]:is(:active,:focus-visible)::after{
+    width:3px!important;
+    background-color:var(--nono-hdr-sep)!important;
+  }
+
   /* Switches: crisp comic cyan */
   [data-slot="switch"]{
     border:1.5px solid var(--nono-ink);
