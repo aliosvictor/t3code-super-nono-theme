@@ -9,9 +9,6 @@ const pinSvgUri = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
 const winkNonoSvgUri = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 230'%3E%3Cg opacity='.42' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M135 76C128 52 124 26 128 8C142 22 154 46 161 73' stroke-width='5.5'/%3E%3Cpath d='M74 75C50 56 30 34 18 16C44 26 78 44 108 66' stroke-width='5.5'/%3E%3Cpath d='M73 74C69 89 84 102 103 102C117 101 124 89 120 75C115 65 104 61 95 64' stroke-width='5.5'/%3E%3Cpath d='M90 100C78 122 80 156 98 179C120 207 162 213 191 192C217 172 222 132 204 102C188 76 154 67 124 75' stroke-width='6'/%3E%3Cpath d='M89 148L108 138L104 126L122 118' stroke-width='4.2'/%3E%3Cellipse cx='169' cy='128' rx='44' ry='43' transform='rotate(-12 169 128)' stroke-width='5.8'/%3E%3Crect x='150' y='111' width='17' height='31' rx='7' transform='rotate(-10 158 126)' fill='%23fff' stroke='none'/%3E%3Cpath d='M198 115L186 125L199 131' stroke-width='6.8'/%3E%3Cpath d='M108 197C102 208 98 216 105 220C112 222 120 214 124 203' stroke-width='4.8'/%3E%3Cpath d='M167 204C169 213 172 219 177 219C181 218 183 211 182 201' stroke-width='4.8'/%3E%3C/g%3E%3C/svg%3E")`;
 
-const colCursorLight = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='%23080b12' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round' paint-order='stroke'%3E%3Crect x='11' y='4.5' width='2' height='15' rx='1'/%3E%3Cpath d='M8.5 8.5L3.5 12L8.5 15.5V13.2H9.8V10.8H8.5Z'/%3E%3Cpath d='M15.5 8.5L20.5 12L15.5 15.5V13.2H14.2V10.8H15.5Z'/%3E%3C/g%3E%3C/svg%3E")`;
-const colCursorDark = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='%23f5f9ff' stroke='%23080b12' stroke-width='2.2' stroke-linejoin='round' paint-order='stroke'%3E%3Crect x='11' y='4.5' width='2' height='15' rx='1'/%3E%3Cpath d='M8.5 8.5L3.5 12L8.5 15.5V13.2H9.8V10.8H8.5Z'/%3E%3Cpath d='M15.5 8.5L20.5 12L15.5 15.5V13.2H14.2V10.8H15.5Z'/%3E%3C/g%3E%3C/svg%3E")`;
-
 const pinHeader = '[data-testid="sidebar-pinned-header"]';
 const pinDivider = '[data-testid="sidebar-pinned-divider"]';
 const pinnedItem = `:is(li[data-thread-item][data-sidebar-section="pinned"],${pinHeader}~li:has(>[data-sidebar-row^="group:pinned:"]):not(${pinDivider}~*))`;
@@ -641,24 +638,20 @@ body[data-citation-comment-highlights] ::highlight(t3-assistant-citation-comment
     -webkit-backdrop-filter:none!important;
   }
 
-  /* Vertical panel & sidebar resize handles: high-contrast Light/Dark hover, drag feedback & adaptive col-resize cursor */
-  :root:not(.dark) :is(.cursor-col-resize,body[style*="col-resize"],body[style*="col-resize"] *){
-    cursor:${colCursorLight} 12 12,col-resize!important;
+  /* Vertical panel & sidebar resize handles: native ew-resize cursor + fixed 2px blue indicator */
+  .cursor-col-resize{
+    cursor:ew-resize!important;
   }
-  :root.dark :is(.cursor-col-resize,body[style*="col-resize"],body[style*="col-resize"] *){
-    cursor:${colCursorDark} 12 12,col-resize!important;
-  }
-  [role="separator"][aria-orientation="vertical"].cursor-col-resize:hover>span[aria-hidden="true"],
-  [role="separator"][aria-orientation="vertical"].cursor-col-resize:hover::after,
-  [data-slot="sidebar-rail"]:hover::after{
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize>span[aria-hidden="true"],
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize::after,
+  [data-slot="sidebar-rail"]::after{
     width:2px!important;
-    background-color:var(--app-theme-focus)!important;
+    transition:none!important;
   }
-  [role="separator"][aria-orientation="vertical"].cursor-col-resize:is(:active,:focus-visible)>span[aria-hidden="true"],
-  [role="separator"][aria-orientation="vertical"].cursor-col-resize:is(:active,:focus-visible)::after,
-  [data-slot="sidebar-rail"]:is(:active,:focus-visible)::after{
-    width:3px!important;
-    background-color:var(--nono-hdr-sep)!important;
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize:is(:hover,:active,:focus-visible)>span[aria-hidden="true"],
+  [role="separator"][aria-orientation="vertical"].cursor-col-resize:is(:hover,:active,:focus-visible)::after,
+  [data-slot="sidebar-rail"]:is(:hover,:active,:focus-visible)::after{
+    background-color:var(--app-theme-focus)!important;
   }
 
   /* Switches: crisp comic cyan */
@@ -738,10 +731,16 @@ console.log('Brace depth:', depth, '| minDepth:', minDepth);
 console.log('Has backdrop-filter: blur:', /backdrop-filter\s*:\s*blur/i.test(css));
 console.log('Has *:has( :', /\*:has\(/.test(css));
 console.log('Has transition: all :', /transition\s*:\s*\.?\d/.test(css));
+const hasStyleAttr = /\[style\*=/i.test(css);
+const hasUniversalDescendant = /\s\*\s*[{,)]/.test(css);
+console.log('Has [style*= :', hasStyleAttr);
+console.log('Has universal descendant * :', hasUniversalDescendant);
 console.log('Has CJK chars:', /[\u4e00-\u9fff]/.test(css));
 
 if (depth !== 0 || minDepth < 0) throw new Error('Unbalanced CSS braces!');
 if (css.length > 99000) throw new Error('CSS exceeds 100,000 char limit!');
+if (hasStyleAttr) throw new Error('Disallowed [style*= selector (causes Blink WholeSubtreeInvalid)!');
+if (hasUniversalDescendant) throw new Error('Disallowed universal descendant * selector!');
 
 const darkColors = {
   canvas: '#161b24',
